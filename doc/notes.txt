@@ -1,0 +1,59 @@
+*notes.txt*  Per-project persistent notes sidebar for Neovim
+
+==============================================================================
+INTRODUCTION                                                    *nvim-notes*
+
+nvim-notes opens a persistent markdown notes buffer in a sidebar, keyed to
+the current project (git root or working directory). Notes survive across
+sessions and are stored as plain markdown files.
+
+==============================================================================
+USAGE                                                      *nvim-notes-usage*
+
+Toggle the notes sidebar:
+  - Normal mode mapping: <leader>N
+  - Command:             :Notes
+
+When inside the notes buffer, <leader>N jumps back to the previous window.
+
+==============================================================================
+STORAGE                                                   *nvim-notes-storage*
+
+Notes are saved to: >
+  ~/.config/nvim/notes/<project>.md
+<
+The project name is derived from the git repository root directory name. If
+the current directory is not inside a git repo, the working directory name
+is used instead.
+
+==============================================================================
+CONFIGURATION                                        *nvim-notes-config*
+
+Override the notes directory: >
+  let g:notes_dir = '~/my-notes/'
+<
+Default: `~/.config/nvim/notes/`
+
+==============================================================================
+BEHAVIOUR                                          *nvim-notes-behaviour*
+
+- Opens as a vertical split on the right (70 columns, fixed width)
+- Sets filetype=markdown (wrap, linebreak, no numbers)
+- Hidden from the buffer list (does not appear in :ls or :Buffers)
+- Navigation keys <BS>, <C-^>, <C-o>, <C-i> are disabled inside the buffer
+  to keep it isolated from your normal buffer workflow
+- Cursor starts at end of file for quick appending
+
+==============================================================================
+INSTALLATION                                      *nvim-notes-installation*
+
+vim-plug: >
+  Plug 'rosshadden/nvim-notes'
+<
+lazy.nvim: >
+  { 'rosshadden/nvim-notes' }
+<
+Manual: copy `plugin/notes.vim` into your Neovim `plugin/` directory.
+
+==============================================================================
+ vim:tw=78:ts=8:ft=help:norl:
